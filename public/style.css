@@ -104,6 +104,13 @@ select { cursor: pointer; }
 .hint { font-size: 12px; color: var(--text-faint); margin: 6px 0 0; }
 .checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; }
 .checkbox input { accent-color: var(--accent); }
+/* 原生 checkbox 默认约 13×13，点击区不足 24×24：内容盒 18px + 3px 透明 padding 凑足 24px 命中区 */
+.checkbox input[type='checkbox'] {
+  box-sizing: content-box;
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+}
 
 /* ============ 主区域 ============ */
 main { max-width: 1000px; margin: 0 auto; padding: 24px; }
