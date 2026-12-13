@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>微信文章盒子 · wechat-article-box</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">📦</span>
+      <span class="name">微信文章盒子</span>
+      <span class="sub">公众号文章 → Markdown → yokimind</span>
+    </div>
+    <div class="header-right">
+      <span id="conn-status" class="conn unknown" title="yokimind 连接状态">⬤ 未检测</span>
+      <button id="btn-settings" class="btn ghost">⚙ 设置</button>
+    </div>
+  </header>
+
+  <!-- ============ 设置面板 ============ -->
+  <section id="settings-panel" class="panel hidden">
+    <div class="panel-grid">
+      <div class="field">
+        <label>yokimind 服务地址</label>
+        <input id="cfg-baseurl" type="text" placeholder="http://localhost:60000" />
+      </div>
+      <div class="field">
+        <label>PAT 令牌（yki_ 开头，用于建文档）</label>
+        <div class="inline">
+          <input id="cfg-pat" type="password" placeholder="留空则不修改" autocomplete="off" />
+          <button id="btn-gen-pat" class="btn ghost" title="用登录态直接生成一个 PAT 并保存">一键生成</button>
+          <button id="btn-test" class="btn ghost">测试连接</button>
+        </div>
+        <p class="hint">在 yokimind 网页 → 设置 → 智能体接入（/settings/agents）中「创建令牌」，或点「一键生成」</p>
+      </div>
+      <div class="field">
+        <label>登录 yokimind（邮箱 + 密码，用于上传图片）</label>
+        <div class="inline">
+          <input id="cfg-email" type="text" placeholder="注册邮箱" autocomplete="off" />
+          <input id="cfg-password" type="password" placeholder="密码" autocomplete="off" />
+          <button id="btn-login" class="btn ghost">登录</button>
+        </div>
+        <p class="hint" id="login-status">未登录：图片将保留微信外链</p>
+      </div>
+      <div class="field">
+        <label>默认推送位置</label>
+        <div class="inline">
+          <select id="cfg-wiki"><option value="">选择知识库…</option></select>
+          <select id="cfg-parent"><option value="">根目录</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>新建知识库（需登录）</label>
+        <div class="inline">
+          <input id="cfg-newwiki" type="text" placeholder="知识库名称（2-50 字符）" />
+          <button id="btn-create-wiki" class="btn ghost">创建</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="checkbox">
+          <input id="cfg-savelocal" type="checkbox" checked />
+          转换时保存图片与 Markdown 到本地 data/articles/
+        </label>
+      </div>
+      <div class="field">
+        <button id="btn-save-settings" class="btn primary">保存设置</button>
+        <span id="settings-msg" class="hint"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 主区域 ============ -->
+  <main>
+    <section class="convert-box">
+      <textarea id="urls" rows="4"
+        placeholder="粘贴微信公众号文章链接，每行一篇&#10;例：https://mp.weixin.qq.com/s/xxxxxxxx"></textarea>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <select id="push-wiki" title="推送到的知识库"><option value="">知识库…</option></select>
+          <select id="push-parent" title="推送到的目录"><option value="">根目录</option></select>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-convert" class="btn primary">转换</button>
+          <button id="btn-push-all" class="btn" disabled>全部推送</button>
+        </div>
+      </div>
+      <div id="progress" class="progress hidden"></div>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/vendor/marked.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
